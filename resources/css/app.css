@@ -1,0 +1,26 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+.navbar-aiko {
+    background-color: #174D2A !important;
+    border-bottom: 1px solid #FFC629;
+}
+
+.navbar-aiko .brand-aiko {
+    color: #FFC629 !important;
+}
+
+.navbar-aiko .brand-aiko span {
+    color: #FFC629 !important;
+}
+
+.navbar-aiko .brand-aiko small {
+    color: #FFC629 !important;
+}
+
+.navbar-aiko .nav-link {
+    color: #FFC629 !important;
+}
+
+.navbar-aiko .nav-link:hover {
+    color: #FFFFFF !important;
+}
