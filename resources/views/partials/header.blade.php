@@ -8,7 +8,7 @@
            href="{{ url('/') }}"
            style="color: #FFC629 !important;">
 
-            AIKO<span style="color: #FFC629 !important;"></span>
+            {{ strtoupper($companyProfile->nama_perusahaan ?? 'AIKO') }}
 
             <small class="d-block"
                    style="font-size: 9px;
@@ -36,35 +36,31 @@
             <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
 
                 <li class="nav-item">
-                    <a class="nav-link"
-                       href="{{ url('/') }}"
-                       style="color: #FFC629 !important;">
-                        Home
-                    </a>
+                    <a class="nav-link" href="{{ url('/') }}" style="color: #FFC629 !important;">Home</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link"
-                       href="{{ url('/profil') }}"
-                       style="color: #FFC629 !important;">
-                        Profil
-                    </a>
+                    <a class="nav-link" href="{{ url('/profil') }}" style="color: #FFC629 !important;">Profil</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link"
-                       href="{{ url('/layanan') }}"
-                       style="color: #FFC629 !important;">
-                        Layanan
-                    </a>
+                    <a class="nav-link" href="{{ url('/layanan') }}" style="color: #FFC629 !important;">Layanan</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link"
-                       href="{{ url('/produk') }}"
-                       style="color: #FFC629 !important;">
-                        Produk
-                    </a>
+                    <a class="nav-link" href="{{ route('produk.index') }}" style="color: #FFC629 !important;">Produk</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('artikel.index') }}" style="color: #FFC629 !important;">Artikel</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('galeri.index') }}" style="color: #FFC629 !important;">Galeri</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('kontak.index') }}" style="color: #FFC629 !important;">Kontak</a>
                 </li>
 
             </ul>

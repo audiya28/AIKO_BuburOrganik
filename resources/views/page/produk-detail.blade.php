@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', 'Detail Produk - ' . $product->nama_produk)
@@ -17,10 +16,9 @@
         <div class="card card-aiko shadow-sm border-0 overflow-hidden">
             <div class="row g-0">
 
-                <!-- Gambar produk -->
                 <div class="col-md-5">
                     <img
-                        src="{{ asset('images/' . $product->gambar) }}"
+                        src="{{ $product->gambar_url ?? asset('images/' . $product->gambar) }}"
                         class="img-fluid w-100 h-100"
                         alt="{{ $product->nama_produk }}"
                         style="object-fit: cover; min-height: 350px;"

@@ -115,8 +115,9 @@ class ProductSeeder extends Seeder
         // Hapus data produk lama agar tidak ada card dobel
         Product::query()->delete();
 
-        // Masukkan kembali 10 produk terbaru
+        // Masukkan kembali 10 produk terbaru beserta slug unik
         foreach ($products as $product) {
+            $product['slug'] = Product::generateUniqueSlug($product['nama_produk']);
             Product::create($product);
         }
     }

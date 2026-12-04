@@ -1,58 +1,95 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Company Profile Bubur Organik Aiko (AIKO)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi website Company Profile sekaligus Panel Administrator berbasis **Laravel 13** untuk studi kasus **AIKO — Layanan Bubur Organik Bayi**.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Identitas Pembuat
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Nama**: Marcella Audiya Putri
+- **NIM**: 251011701043
+- **Kelas**: 03SIFM003
+- **Mata Kuliah**: Rekayasa Web (Project Sebelum UAS)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Fitur Utama
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 1. Halaman Publik (Dinamis dari Database)
+- **Beranda (`/`)**: Profil ringkas, menu produk unggulan, dan artikel terbaru.
+- **Profil Perusahaan (`/profil` & `/tentang`)**: Deskripsi usaha, visi, dan daftar misi perusahaan.
+- **Layanan (`/layanan`)**: Informasi layanan produk, panduan penyajian, dan edukasi MPASI.
+- **Produk (`/produk` & `/produk/{id}`)**: Katalog produk bubur organik dengan carousel serta halaman detail komposisi, usia bayi, harga, dan status.
+- **Artikel (`/artikel` & `/artikel/{slug}`)**: Daftar artikel berstatus *publish* lengkap dengan fitur pencarian, pagination, dan halaman baca detail.
+- **Galeri (`/galeri`)**: Dokumentasi foto produk dan aktivitas produksi.
+- **Kontak (`/kontak`)**: Alamat, telepon, email, dan tautan media sosial perusahaan.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 2. Panel Administrator (`/admin/*`)
+- **Autentikasi Manual (`/login` & `/logout`)**: Dibangun manual menggunakan Laravel Session (`Auth::attempt()`, `session()->regenerate()`, `session()->invalidate()`, `regenerateToken()`) serta password hash (`Hash::make()`), dilindungi middleware `auth` dan `IsAdmin`.
+- **Dashboard (`/admin/dashboard`)**: Kartu ringkasan jumlah data (Artikel, Produk, Galeri, Profil Perusahaan), ringkasan data terbaru, dan navigasi sidebar responsif.
+- **CRUD Profil Perusahaan (`/admin/company-profile`)**: Kelola identitas usaha, visi, misi, kontak, media sosial, dan upload logo.
+- **CRUD Artikel / Berita (`/admin/articles`)**: Tambah, cari, ubah, hapus artikel, slug otomatis, status `draft`/`publish`, tanggal publish, serta upload gambar.
+- **CRUD Produk / Layanan (`/admin/products`)**: Tambah, cari, ubah, hapus produk, harga, kategori, usia bayi, komposisi, status, serta upload gambar.
+- **CRUD Galeri (`/admin/galleries`)**: Tambah, cari, ubah, hapus dokumentasi foto.
+- **Validasi & Manajemen File**: Seluruh form menggunakan Laravel Form Request berbahasa Indonesia; upload gambar divalidasi (`image|mimes:jpg,jpeg,png,webp|max:2048`), disimpan di `storage/app/public/...`, dan file lama otomatis dihapus saat update/delete.
+- **Laporan PDF (`/admin/reports` & `/admin/reports/products/pdf`)**: Export daftar produk ke PDF menggunakan `barryvdh/laravel-dompdf` lengkap dengan kop perusahaan, tanggal cetak, dan nomor urut.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## Akun Login Admin Default
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- **URL Login**: `http://127.0.0.1:8000/login`
+- **Email**: `admin@example.com`
+- **Password**: `password123`
 
+---
+
+## Cara Instalasi & Menjalankan Secara Lokal
+
+1. **Clone repository**
+   ```bash
+   git clone https://github.com/audiya28/nama-repo-anda.git
+   cd nama-repo-anda
+   ```
+2. **Install dependensi PHP & Frontend**
+   ```bash
+   composer install
+   npm install
+   npm run build
+   ```
+3. **Konfigurasi Environment**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Pastikan pada file `.env` konfigurasi database mengarah ke SQLite:
+   ```env
+   DB_CONNECTION=sqlite
+   ```
+4. **Siapkan File Database & Storage Link**
+   - Buat file kosong `database/database.sqlite` jika belum ada.
+   - Jalankan migrasi, seeder, dan storage link:
+   ```bash
+   php artisan migrate --seed
+   php artisan storage:link
+   ```
+5. **Jalankan Server Pengembangan**
+   ```bash
+   php artisan serve
+   ```
+   Buka browser dan akses `http://127.0.0.1:8000`.
+
+---
+
+## Pengujian Otomatis
+
+Jalankan test suite Laravel:
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php artisan test
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## File Ekspor Database
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+File dump SQL database tersedia di [`database/aiko_company_profile.sql`](database/aiko_company_profile.sql) untuk keperluan dokumentasi dan impor database.
