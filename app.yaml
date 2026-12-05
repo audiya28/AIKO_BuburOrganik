@@ -1,0 +1,26 @@
+kind: wasmer.io/App.v0
+app_id: da_R4qIGtmUXwJw
+owner: audiya28
+name: aiko_buburorganik
+enable_email: true
+
+capabilities:
+  database:
+    engine: mysql
+
+env:
+  APP_NAME: "Bubur Organik Aiko"
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_URL: "https://aiko-buburorganik.wasmer.app"
+  APP_LOCALE: id
+  APP_FALLBACK_LOCALE: id
+  DB_CONNECTION: mysql
+  SESSION_DRIVER: database
+  CACHE_STORE: database
+  QUEUE_CONNECTION: database
+  FILESYSTEM_DISK: local
+  LOG_CHANNEL: stderr
+  VIEW_COMPILED_PATH: /tmp/views
+  AUTO_MIGRATE: "true"
+  PHPIX_PHP_THREADS: "4"

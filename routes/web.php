@@ -10,6 +10,18 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
+
+// Fallback untuk melayani file upload dari storage/app/public jika symlink public/storage tidak tersedia
+Route::get('/storage/{path}', function (string $path) {
+    $cleanPath = ltrim($path, '/');
+
+    if (str_contains($cleanPath, '..') || ! Storage::disk('public')->exists($cleanPath)) {
+        abort(404);
+    }
+
+    return Storage::disk('public')->response($cleanPath);
+})->where('path', '.*');
 
 // Halaman Publik Company Profile
 Route::get('/', [HomeController::class, 'index'])->name('home');
